@@ -1,0 +1,1003 @@
+@charset "UTF-8";
+
+/* 共通設定 */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6vw;
+  /* 画面幅に応じて間隔を可変に */
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+/* 円ボタンの基本形 */
+.circle-btn {
+  display: inline-block;
+  aspect-ratio: 1 / 1;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.section_title {
+  color: #165E83;
+}
+
+/* ============================
+   ▼ スマホ（〜800px）
+   ============================ */
+@media (max-width: 800px) {
+  .page_fv_img {
+    display: none;
+  }
+
+  .page_fv {
+    height: 100vh;
+    background-image: url(../img/eat_fv2_wide.webp);
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: cover;
+    position: relative;
+  }
+
+  h1 {
+    padding-top: 80px;
+  }
+
+  h1 img {
+    width: 100px;
+    height: 300px;
+    margin: 0 auto 0 auto;
+    position: absolute;
+    top: 110px;
+    right: 22px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  .lead_text {
+    font-size: 13px;
+    line-height: 3;
+    margin: 100px auto 100px auto;
+    text-align: center;
+  }
+
+  h1::before {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 27px;
+    background-image: url(../../common/img/title_decoration.webp);
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: 100% 100%;
+    margin: 40px auto;
+  }
+
+  h1::before {
+    display: none;
+  }
+
+  .page_fv_inner {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .page_copy {
+    display: none;
+    line-height: 2em;
+    width: fit-content;
+    margin: 80px auto 100px auto;
+  }
+
+  .scrolldown2 {
+    display: none;
+  }
+
+  /* ここからスライドショー */
+  .about_slider01 {
+    overflow: hidden;
+    width: 100%;
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+  }
+
+  .about_slider_list {
+    display: flex;
+    gap: 24px;
+    width: max-content;
+    /* ←追加！ */
+    animation: slideLoop 70s linear infinite;
+  }
+
+  @keyframes slideLoop {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+      /* ←ここを -100% → -50% に変更 */
+    }
+  }
+
+  .about_slider_item img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about_slider_item {
+    position: relative;
+  }
+
+  .about_slider_item::after {
+    content: "";
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 200px;
+    height: 200px;
+    border: 5px solid #fff;
+  }
+
+  /* ここまでスライドショー 1*/
+  /* ここからスライドショー 2*/
+  .about_slider02 {
+    display: none;
+  }
+
+  /* フォントサイズどうする。迫さんは13px */
+  .lead_text {
+    text-align: center;
+    line-height: 2em;
+    margin: 40px auto;
+  }
+
+  h2 {
+    margin: 80px auto;
+  }
+
+  .yorimichi_section h2 img {
+    width: 40%;
+    /* ←ここを調整。20〜30%が自然 */
+    height: auto;
+    margin: 20px auto;
+    display: block;
+  }
+
+  h2::before {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 27px;
+    background-image: url(../../common/img/title_decoration.webp);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 100% 100%;
+    margin: 40px auto;
+
+  }
+
+
+  h2::after {
+    content: '';
+    display: block;
+    width: 100px;
+    /* ←固定幅に変更 */
+    height: 2px;
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #D2B74E;
+    border-radius: 20px;
+  }
+
+  .fadeUpTrigger {
+    opacity: 0;
+  }
+
+  .fadeUp {
+    animation-name: fadeUpAnime;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeUpAnime {
+    from {
+      opacity: 0;
+      transform: translateY(0px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .section_inner {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    gap: 50px;
+  }
+
+  .section_inner img {
+    width: 90%;
+
+  }
+
+  ここまでスライドショー２
+
+  /* ここから寄り道エリア */
+  .yorimichi_section h2 img {
+    width: 30%;
+    margin: 20px auto;
+  }
+
+  .yorimichi_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 50px;
+  }
+
+  /* 写真共通設定 */
+  .yorimichi_card .card_img img {
+    width: 90%;
+    height: auto;
+    border-radius: 0;
+    object-fit: cover;
+  }
+
+  /* テキストボックス共通設定 */
+  .yorimichi_card .card_body {
+    width: 85%;
+    background-color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    padding: 24px 24px 8px 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* 1枚目：写真左・テキスト右に重なる */
+  .yorimichi_card_list1 .card_body {
+    margin-top: -20px;
+    margin-left: 40px;
+    /* 右にずらして重なりを出す */
+
+    /* ▼ 半透明にして下の写真をうっすら見せる */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  /* 2枚目：写真右・テキスト左に重なる */
+  /* ▼ 2枚目：写真を右端にぴったり寄せる */
+  .yorimichi_card_list2 .card_img {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    /* ← 写真を右端に寄せる */
+  }
+
+  .yorimichi_card_list2 .card_body {
+    margin-top: -20px;
+    margin-right: 40px;
+    /* 左にずらして重なりを出す */
+
+    /* ▼ 半透明にして下の写真をうっすら見せる */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+  }
+
+  /* =========================
+スマホ アニメーション
+========================= */
+
+  /* 初期状態 */
+  .yorimichi_card .card_img,
+  .yorimichi_card .card_body {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+  }
+
+  /* 表示後 */
+  .yorimichi_card.show .card_img,
+  .yorimichi_card.show .card_body {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 少し時間差をつける */
+  .yorimichi_card .card_body {
+    transition-delay: 0.3s;
+  }
+}
+
+@keyframes fadeUpSoft {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ここからSelect_Sectionエリア */
+.h2 {
+  margin: 80px auto;
+}
+
+/* ashirai */
+h2::before {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 27px;
+  background-image: url(../../common/img/title_decoration.webp);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  margin: 40px auto;
+}
+
+.select_section h2 {
+  font-weight: 500;
+}
+
+/* 下線（擬似要素）を統一 */
+.select_section h2::after {
+  content: "";
+  display: block;
+  width: 100px;
+  height: 3px;
+  /* 太さをここで統一 */
+  background-color: #D2B74E;
+  margin: 30px auto;
+  transform: translateZ(0);
+  /* サブピクセルレンダリングの差を軽減 */
+  will-change: transform;
+}
+
+.select_section p {
+  text-align: center;
+  margin: 40px auto;
+}
+
+.select_section {
+  padding-inline: 40px;
+  text-align: center;
+}
+
+/* dd の文字色を #7a7a7a に */
+.select_section dl dd {
+  color: #7a7a7a;
+  padding: 10px 0 0 10px;
+}
+
+.select_section dt {
+  font-weight: bold;
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+/* ラジオボタンは非表示 */
+.tabs input[type="radio"] {
+  display: none;
+}
+
+/* ボタンの基本スタイル */
+.circle-btn {
+  width: 32vw;
+  max-width: 150px;
+}
+
+/* 御食事処ボタン（通常） */
+label[for="meal"].circle-btn {
+  background-image: url("../img/御食事処1.webp");
+  /* 通常状態の画像 */
+}
+
+/* ▼ 御食事処：ホバー */
+label[for="meal"].circle-btn:hover {
+  background-image: url("../img/御食事処hover.webp");
+}
+
+/* 御食事処ボタン（選択時） */
+#meal:checked+label[for="meal"].circle-btn {
+  background-image: url("../img/御食事処2.webp");
+  /* 選択時の画像 */
+}
+
+/* ▼ 御食事処：選択中でも hover を優先 */
+#meal:checked+label[for="meal"].circle-btn:hover {
+  background-image: url("../img/御食事処hover.webp");
+}
+
+/* 甘味処ボタン（通常） */
+label[for="sweet"].circle-btn {
+  background-image: url("../img/甘味1.webp");
+  /* 通常状態の画像 */
+}
+
+/* ▼ 甘味処：ホバー */
+label[for="sweet"].circle-btn:hover {
+  background-image: url("../img/甘味hober.webp");
+}
+
+/* 甘味処ボタン（選択時） */
+#sweet:checked+label[for="sweet"].circle-btn {
+  background-image: url("../img/甘味2.webp");
+  /* 選択時の画像 */
+}
+
+/* ▼ 甘味処：選択中でも hover を優先 */
+#sweet:checked+label[for="sweet"].circle-btn:hover {
+  background-image: url("../img/甘味hober.webp");
+}
+
+/* ===== カードリスト切り替え ===== */
+.shop-list {
+  display: none;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.shop-list card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+#meal:checked~.meal-list {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#sweet:checked~.sweet-list {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 共通項目 */
+/* View_moreボタンここから */
+.button_more {
+  position: relative;
+  z-index: 1;
+  color: #165E83;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin: 20px 0 20px auto;
+}
+
+.button_more::before {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 50px;
+  background-image: url(../../common/img/hana.png);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  transition: 0.5s;
+}
+
+.button_more:hover::before,
+.button_more:active::before {
+  background-image: url(../../common/img/hana_hover.png);
+  transition: 0.5s;
+}
+
+.button_more span::after {
+  content: '';
+  display: block;
+  width: 90.67px;
+  height: 5.33px;
+  background-image: url(../../common/img/btn_line.svg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+}
+
+/* View_moreボタンここまで */
+
+
+/* 文字のスライドイン */
+/* 初期状態（透明 & 下から） */
+.fadein01,
+.fadein02,
+.fadelast {
+  opacity: 0;
+  transform: translateY(0px);
+  transition: 1.8s ease, transform 1.8s ease;
+}
+
+/* 表示状態 */
+.fadein01.show {
+  transition-delay: 0.3s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fadein02.show {
+  transition-delay: 1.0s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fadelast.show {
+  transition-delay: 1.8s;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================
+   ▼ PC（801px〜）
+   ============================ */
+
+@media (min-width: 801px) {
+
+  /* titleあしらい */
+  h1::before {
+    content: '';
+    display: block;
+    width: 150px;
+    height: 41px;
+    background-image: url(../../common/img/title_decoration.webp);
+    background-repeat: no-repeat;
+    background-position: right;
+    background-size: 100% 100%;
+    margin: 60px auto;
+    position: absolute;
+    top: 90px;
+    right: 20px;
+  }
+
+  /*スクロールダウン全体の場所*/
+  .scrolldown2 {
+    display: block;
+    position: absolute;
+    bottom: 5px;
+    left: 90%;
+    z-index: 100;
+  }
+
+  /*Scrollテキストの描写*/
+  .scrolldown2 span {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    color: #7A7A7A;
+    font-size: 1.0rem;
+    letter-spacing: 0.08em;
+    -ms-writing-mode: tb-rl;
+    -webkit-writing-mode: vertical-rl;
+    writing-mode: vertical-rl;
+  }
+
+
+  /* 丸の描写 */
+  .scrolldown2:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #7A7A7A;
+    animation:
+      circlemove 1.6s ease-in-out infinite,
+      cirlemovehide 1.6s ease-out infinite;
+  }
+
+  /*下からの距離が変化して丸の全体が上から下に動く*/
+  @keyframes circlemove {
+    0% {
+      bottom: 45px;
+    }
+
+    100% {
+      bottom: -5px;
+    }
+  }
+
+  /*上から下にかけて丸が透過→不透明→透過する*/
+  @keyframes cirlemovehide {
+    0% {
+      opacity: 0
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    80% {
+      opacity: 0.9;
+    }
+
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* 線の描写 */
+  .scrolldown2:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    height: 65px;
+    background: #7A7A7A;
+  }
+
+
+  /* FV関連 */
+  .page_fv_img,
+  .lead {
+    display: block;
+  }
+
+  .lead_text {
+    text-align: center;
+    line-height: 3;
+    margin: 40px auto 40px auto;
+  }
+
+  .page_fv {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .page_fv_inner {
+    max-width: unset;
+    display: flex;
+    padding: 0;
+    gap: 40px;
+    margin: 0 auto 0 auto;
+  }
+
+  .page_fv_text {
+    width: 30%;
+    margin: 0 40px 0 auto;
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+  .page_fv_img {
+    width: 70%;
+    height: 100vh;
+
+  }
+
+  h1 img {
+
+    width: 100px;
+    height: 300px;
+    margin: 60px 20px 0 auto;
+    position: absolute;
+    top: 110px;
+    right: 30px;
+  }
+
+  .page_fv_img img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+
+  h1::before {
+    display: block;
+    width: 150px;
+    height: 41px;
+    margin: 0 auto 0 auto;
+    position: absolute;
+    top: 110px;
+    right: 30px;
+  }
+
+
+  .page_copy {
+    display: block;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: 24px;
+    position: absolute;
+    bottom: 0;
+    right: 20%;
+    line-height: 2em;
+    width: fit-content;
+    margin: 80px auto 100px auto;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+
+  .lead_text {
+    font-size: 22px;
+    line-height: 2.5;
+    letter-spacing: .15em;
+    margin: 200px auto 200px auto;
+  }
+
+  /* 同じように記載しても下から浮かびあがるため、transformを0にしてみました。ご勘弁を～   5/15 17:30 直しました　迫*/
+  .fadein01,
+  .fadein02,
+  .fadein03,
+  .fadein04,
+  .fadelast,
+  .fadelast02 {
+    opacity: 0;
+    transform: translateY(0px);
+    transition: opacity 2.5s ease, transform 2.0s ease;
+  }
+
+  .fadein01.show,
+  .fadein02.show,
+  .fadein03.show,
+  .fadein04.show,
+  .fadelast.show,
+  .fadelast02.show {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+
+
+  /* ここからスライドショー */
+  .about_slider02 {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    margin: 80px 0 0 0;
+  }
+
+  .about_slider_list {
+    display: flex;
+    gap: 72px;
+    animation: slideLoop 20s linear infinite;
+  }
+
+
+  @keyframes slideLoop {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(calc(-50% - 36px));
+    }
+  }
+
+  .about_slider_item img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .about_slider_item:nth-child(odd) {
+    margin-top: 10px;
+  }
+
+  .about_slider_item:nth-child(even) {
+    margin-top: 30px;
+  }
+
+  .about_slider_item {
+    position: relative;
+  }
+
+  .about_slider_item::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 6px;
+    width: 300px;
+    height: 300px;
+    border: 2px solid #165E83;
+  }
+
+  /* ここまでスライドショー */
+
+  /* ここからPC寄り道エリア */
+
+  .yorimichi_section h2 img {
+    max-width: 300px;
+    margin: 40px auto;
+    display: block;
+  }
+
+  .h2 {
+    margin: 120px auto;
+  }
+
+  /* カード全体 */
+  .yorimichi_card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    overflow: hidden;
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto 100px;
+  }
+
+  /* 画像サイズ */
+  .card_img {
+    width: 42%;
+    max-width: 520px;
+    aspect-ratio: 3 / 2;
+
+    overflow: hidden;
+    flex-shrink: 0;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+    /* アニメーション */
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 2s ease;
+  }
+
+  .card_img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 1枚目 */
+  .yorimichi_card_list1 .yorimichi_card {
+    flex-direction: row;
+  }
+
+  /* 2枚目 */
+  .yorimichi_card_list2 .yorimichi_card {
+    flex-direction: row-reverse;
+  }
+
+  .card_body {
+    width: 42%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 24px 24px 8px 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 2s ease;
+  }
+
+  .card_body p {
+    margin-top: 8px;
+  }
+
+  .select_section dt {
+    font-size: 20px;
+  }
+
+
+  /* =========================
+     表示後
+  ========================= */
+
+  .yorimichi_card.show .card_img,
+  .yorimichi_card.show .card_body {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* =========================
+     2枚目だけ逆方向
+  ========================= */
+
+  .yorimichi_card_list2 .card_img {
+    transform: translateX(100px);
+  }
+
+  .yorimichi_card_list2 .card_body {
+    transform: translateX(-100px);
+  }
+}
+
+/* Selectエリア */
+
+/* Select-btn for PC */
+.circle-btn {
+  width: 12vw;
+  min-width: 130px;
+  max-width: 180px;
+}
+
+
+@media (min-width: 900px) and (max-width: 999px) {
+
+  /* 選択されたリストだけ表示（上書き必須） */
+  #meal:checked~.meal-list,
+  #sweet:checked~.sweet-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  /* 2列レイアウト */
+  .shop-list .card {
+    flex: 1 1 calc(50% - 24px);
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 写真の高さを揃える */
+  .shop-list .card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+@media (min-width: 1000px) {
+
+  #meal:checked~.meal-list,
+  #sweet:checked~.sweet-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* ← nowrap を wrap に変更 */
+    gap: 40px;
+    margin: 0 auto;
+  }
+
+  .shop-list .card {
+    flex: 1 1 calc(33.333% - 40px);
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shop-list .card img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}
+
+.select_section_inner p {
+  line-height: 2;
+}

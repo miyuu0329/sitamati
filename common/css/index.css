@@ -1,0 +1,1205 @@
+@charset "utf-8";
+
+
+/* セクション共通設定 */
+
+.fadein {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 2s ease,
+    transform 2s ease;
+}
+
+.fadein.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ----------------------
+    オープニングメッセージ 
+ -------------------------*/
+
+.opening {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #165E83;
+  display: flex;
+  align-items: center;
+  z-index: 9999;
+  overflow: hidden;
+  animation: opening-fadeout 1.2s ease forwards;
+  animation-delay: 5s;
+}
+
+.opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url(../img/flower_right.webp);
+  background-repeat: no-repeat;
+  background-position: calc(100% + 50px) center;
+  background-size: auto 100%;
+  opacity: 0.7;
+  z-index: -1;
+}
+
+.opening_text {
+  color: #fafafa;
+  font-size: 24px;
+  line-height: 3;
+  padding-left: 30px;
+  letter-spacing: 0.1em;
+}
+
+.opening_text span {
+  display: inline-block;
+  opacity: 0;
+  animation: opening-line 1s ease forwards;
+}
+
+.opening_text span:nth-of-type(1) {
+  animation-delay: 0.8s;
+}
+
+.opening_text span:nth-of-type(2) {
+  animation-delay: 1.8s;
+}
+
+.opening_text span:nth-of-type(3) {
+  animation-delay: 2.8s;
+}
+
+@keyframes opening-line {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes opening-fadeout {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* PC */
+@media screen and (min-width: 801px) {
+
+  .opening {
+    justify-content: center;
+  }
+
+  .opening::before {
+    background-image:
+      url(../img/flower_left.webp),
+      url(../img/flower_right.webp);
+    background-repeat: no-repeat, no-repeat;
+    background-position:
+      left -80px center,
+      right -80px center;
+    background-size:
+      auto 110%,
+      auto 110%;
+  }
+
+  .opening_text {
+    font-size: clamp(24px, 2.5vw, 32px);
+    padding-left: 0px;
+    text-align: center;
+    letter-spacing: 0.3em;
+  }
+
+  .opening_text span {
+    display: inline-block;
+    opacity: 0;
+    animation: opening-line 1s ease forwards;
+  }
+
+  .opening_text span:nth-of-type(1) {
+    animation-delay: 0.8s;
+  }
+
+  .opening_text span:nth-of-type(2) {
+    animation-delay: 1.8s;
+  }
+
+  .opening_text span:nth-of-type(3) {
+    animation-delay: 2.8s;
+  }
+
+  @keyframes opening-line {
+    0% {
+      opacity: 0;
+      filter: blur(6px);
+    }
+
+    100% {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes opening-fadeout {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+
+/* -----------
+   　　FV
+--------------*/
+
+.fv {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.fv_images {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.fv_image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.fv_image.active {
+  opacity: 1;
+}
+
+.fv_image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.fv_copy {
+  position: absolute;
+  top: clamp(120px, 20vh, 220px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  margin-top: 10px;
+}
+
+.fv_title img {
+  width: 100%;
+}
+
+/* PC */
+@media screen and (min-width: 801px) {
+
+  .fv_copy {
+    top: 16%;
+    right: 15%;
+    left: auto;
+    transform: none;
+  }
+
+  .fv_title img {
+    width: clamp(220px, 20vw, 360px);
+  }
+
+}
+
+
+/*スクロールダウン全体の場所*/
+.scrolldown2 {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  z-index: 100;
+}
+
+/*Scrollテキストの描写*/
+.scrolldown2 span {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  color: #fafafa;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  -ms-writing-mode: tb-rl;
+  -webkit-writing-mode: vertical-rl;
+  writing-mode: vertical-rl;
+}
+
+/* 丸の描写 */
+.scrolldown2:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fafafa;
+  animation:
+    circlemove 1.6s ease-in-out infinite,
+    cirlemovehide 1.6s ease-out infinite;
+}
+
+/*下からの距離が変化して丸の全体が上から下に動く*/
+@keyframes circlemove {
+  0% {
+    bottom: 45px;
+  }
+
+  100% {
+    bottom: -5px;
+  }
+}
+
+/*上から下にかけて丸が透過→不透明→透過する*/
+@keyframes cirlemovehide {
+  0% {
+    opacity: 0
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 線の描写 */
+.scrolldown2:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  height: 65px;
+  background: #fafafa;
+}
+
+
+/* ---------------
+   　川越について 
+------------------*/
+
+.about_title {
+  text-align: center;
+  margin: 80px 0 60px 0;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+.about_title::after {
+  content: "";
+  width: 100px;
+  height: 28px;
+  background-image: url("../img/title_decoration.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+
+.about_title p {
+  color: rgba(210, 183, 78, 0.3);
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.5em;
+}
+
+.about_title h2 {
+  color: #165E83;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.about_text h3 {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+
+.about_text p {
+  line-height: 2.2;
+}
+
+/* スライドショー */
+
+.about_slider {
+  overflow: hidden;
+  width: 100%;
+  padding: 60px 0 80px;
+  background-image: url(../img/flower_under.webp);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom center;
+}
+
+.about_slider_list {
+  display: flex;
+  gap: 24px;
+  width: calc((200px + 24px) * 24);
+  animation: slideLoop 40s linear infinite;
+}
+
+
+@keyframes slideLoop {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-2688px);
+  }
+}
+
+.about_slider_item img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.about_slider_item:nth-child(odd) {
+  margin-top: 0;
+}
+
+.about_slider_item:nth-child(even) {
+  margin-top: 30px;
+}
+
+.about_slider_item {
+  position: relative;
+}
+
+.about_slider_item::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 8px;
+  width: 200px;
+  height: 200px;
+  border: 2px solid #165E83;
+}
+
+
+/* PC */
+
+@media (min-width: 801px) {
+  .about_title {
+    margin: 100px 0;
+    padding-bottom: 120px;
+  }
+
+  .about_title::after {
+    width: 150px;
+    height: 42px;
+  }
+
+  .about_title p {
+    font-size: 80px;
+    letter-spacing: 0.5em;
+  }
+
+  .about_title h2 {
+    font-size: 24px;
+    letter-spacing: 0.5em;
+  }
+
+  .about_text {
+    max-width: 800px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .about_text h3 {
+    margin-bottom: 40px;
+    font-size: 24px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .about_text p {
+    font-size: 20px;
+    letter-spacing: 0.1em;
+  }
+
+  /* スライドショー */
+
+  .about_slider {
+    padding: 80px 0 180px;
+    background-repeat: repeat-x;
+    background-size: 40%;
+  }
+
+  .about_slider_list {
+    gap: 36px;
+    width: calc((300px + 24px) * 24);
+    animation: slideLoop 60s linear infinite;
+  }
+
+
+  @keyframes slideLoop {
+    100% {
+      transform: translateX(-3888px);
+    }
+  }
+
+  .about_slider_item img {
+    width: 300px;
+    height: 300px;
+  }
+
+  .about_slider_item:nth-child(even) {
+    margin-top: 50px;
+  }
+
+  .about_slider_item::after {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* ----------------
+   　今日のよりみち 
+ -------------------*/
+
+.course_section {
+  background-color: rgba(250, 250, 250, 0.4);
+  padding: 80px 0 20px;
+  margin: 60px 0 80px;
+}
+
+/* タイトル「今日のよりみち」 */
+.course_section_title {
+  text-align: center;
+  position: relative;
+  margin: 80px 0px;
+}
+
+.course_section_title img {
+  width: 250px;
+  display: inline-block;
+}
+
+.course_section_title::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 28px;
+  background-image: url("../img/title_decoration.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  left: 50%;
+  top: -80px;
+  transform: translateX(-50%);
+}
+
+.course_section_title p {
+  color: #7a7a7a;
+  margin-top: 20px;
+}
+
+
+/* 各コースごとのボックス */
+.course_content {
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+
+/* コースタイトル */
+.course_title {
+  position: relative;
+  display: inline-block;
+  background-color: #fafafa;
+  padding: 6px 20px;
+  margin-bottom: 50px
+}
+
+#course_halfday_title {
+  border: 2px solid #165E83;
+}
+
+#course_oneday_title {
+  border: 2px solid #D2B74E;
+}
+
+#course_halfday_title::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 5px;
+  width: 101%;
+  height: 104%;
+  border: 2px solid #165E83;
+}
+
+#course_oneday_title::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 5px;
+  width: 101%;
+  height: 104%;
+  border: 2px solid #D2B74E;
+}
+
+
+/* タイムライン */
+.course_timeline {
+  position: relative;
+  padding-left: 20px;
+  margin: 0 auto;
+  width: 290px;
+}
+
+/* 線 */
+.course_timeline_half {
+  border-left: 2px solid #165E83;
+}
+
+.course_timeline_one {
+  border-left: 2px solid #D2B74E;
+}
+
+
+/* タイムライン上の● */
+.course_item::after {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+}
+
+.course_timeline_half .course_item::after {
+  background: #165E83;
+}
+
+.course_timeline_one .course_item::after {
+  background: #D2B74E;
+}
+
+
+/* 時間・場所・ひとこと */
+.course_item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  position: relative;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+/* 場所・ひとこと */
+.course_item div {
+  text-align: left;
+}
+
+.course_spot {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.course_text {
+  color: #7a7a7a;
+}
+
+
+/* 時間 */
+.course_item time {
+  width: 55px;
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.course_timeline_half time {
+  color: #165E83;
+}
+
+.course_timeline_one time {
+  color: #D2B74E;
+}
+
+/* 画像（PCのみ表示） */
+.course_images {
+  display: none;
+}
+
+
+/* PC */
+@media (min-width: 801px) {
+
+  .course_section {
+    padding: 150px 0 20px;
+    margin: 60px 0 80px;
+  }
+
+  /* タイトル「今日のよりみち」 */
+  .course_section_title {
+    margin: 100px 0px;
+  }
+
+  .course_section_title img {
+    width: 350px;
+  }
+
+  .course_section_title::before {
+    width: 150px;
+    height: 42px;
+    top: -120px;
+  }
+
+  .course_section_title p {
+    font-size: 20px;
+    margin-top: 30px;
+  }
+
+
+
+  /* 各コースごとのボックス */
+  .course_content {
+    margin-bottom: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .course_content_one {
+    display: flex;
+    flex-direction: row-reverse;
+  }
+
+  /* コースタイトル */
+  .course_title {
+    padding: 6px 20px;
+    margin-bottom: 50px;
+    transform: rotate(-7deg);
+    left: -100px;
+  }
+
+  /* タイムライン */
+  .course_timeline {
+    position: relative;
+    padding-left: 20px;
+    margin: 0 80px;
+    width: 320px;
+  }
+
+  /* 時間・場所・ひとこと */
+  .course_item {
+    gap: 30px;
+  }
+
+  /* 場所・ひとこと */
+  .course_item div {
+    text-align: left;
+  }
+
+  .course_spot {
+    margin-bottom: 5px;
+  }
+
+  /* 画像（PCのみ表示） */
+  .course_images {
+    display: block;
+    position: relative;
+  }
+
+  .course_img01 {
+    width: 300px;
+  }
+
+  .course_img02 {
+    width: 220px;
+  }
+
+  .course_img02 {
+    margin-top: -60px;
+    margin-left: -120px;
+  }
+
+}
+
+
+/* -------------------------
+  めぐる・味わう・のこす 紹介
+ ----------------------------*/
+
+.section {
+  position: relative;
+  overflow: hidden;
+}
+
+#feature_section_inner {
+  padding: 0px;
+}
+
+/* あしらい、リード文*/
+.feature_decoration {
+  width: 100px;
+  height: 28px;
+  margin: 0px auto 40px;
+}
+
+.feature_lead {
+  text-align: center;
+  color: #7a7a7a;
+  margin-bottom: 60px;
+}
+
+/* 全体のボックス×３ */
+.feature_content {
+  position: relative;
+}
+
+/* 写真 */
+.feature_img_see {
+  width: 80vw;
+  margin-left: auto;
+  margin-right: -24px;
+  margin-bottom: 40px;
+}
+
+.feature_img_eat {
+  width: 65vw;
+  margin: 100px auto 20px -24px;
+}
+
+.feature_img_buy {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 80px;
+}
+
+.feature_img_buy01 {
+  width: 40%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.feature_img_buy02 {
+  width: 40%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin-top: 50px;
+}
+
+/* 縦書き見出し＆文章～ボタン */
+.feature_body {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  position: relative;
+}
+
+.feature_body_reverse {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 16px;
+  position: relative;
+}
+
+
+/* 縦書きの見出し */
+.feature_title_left {
+  position: relative;
+  width: clamp(50px, 8vw, 72px);
+  margin-left: 35px;
+}
+
+.feature_title_right {
+  position: relative;
+  width: clamp(50px, 8vw, 72px);
+  margin-right: 35px;
+}
+
+/* 文章・ボタンのボックス */
+.feature_text {
+  flex: 1;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  margin: 0 24px;
+}
+
+.feature_en {
+  color: #7a7a7a;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.3em;
+  margin: 40px 0 30px;
+}
+
+.feature_desc {
+  font-size: 18px;
+  line-height: 2.0;
+  margin-bottom: 20px;
+}
+
+/* 背景のお花 */
+.feature_bg_flower {
+  position: absolute;
+  width: 200px;
+  height: 500px;
+  top: -150px;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  z-index: -1;
+  transform: translateY(-150px);
+  opacity: 0;
+  transition:
+    transform 1.8s ease,
+    opacity 1.2s ease;
+}
+
+.feature_bg_flower_left {
+  background-image: url(../img/flower_left.webp);
+  left: -40px;
+}
+
+.feature_bg_flower_right {
+  background-image: url(../img/flower_right.webp);
+  right: -40px;
+}
+
+.feature_bg_flower.show {
+  transform: translateY(0);
+  opacity: 0.7;
+}
+
+/* ボタン */
+.button_more {
+  position: relative;
+  z-index: 1;
+  color: #165E83;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin: 10px 0 10px auto;
+}
+
+.button_more::before {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 50px;
+  background-image: url(../img/hana.png);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+  transition: 0.5s;
+}
+
+.button_more:hover::before,
+.button_more:active::before {
+  background-image: url(../img/hana_hover.png);
+  transition: 0.5s;
+}
+
+.button_more span::after {
+  content: '';
+  display: block;
+  width: 90.67px;
+  height: 5.33px;
+  background-image: url(../img/btn_line.svg);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 100% 100%;
+}
+
+/* PC */
+@media (min-width: 801px) {
+
+
+  /* あしらい */
+  .feature_decoration {
+    width: 150px;
+    height: 42px;
+    margin: 100px auto;
+  }
+
+  .feature_lead {
+    font-size: 20px;
+    letter-spacing: 0.3em;
+    margin-bottom: 120px;
+  }
+
+  /* 「味わう」全体 */
+  .feature_content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 200px;
+  }
+
+  /* 「めぐる」「のこす」全体 */
+  .feature_content_reverse {
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 120px;
+  }
+
+  /* 写真 */
+  .feature_img_see {
+    width: 50vw;
+    margin-right: -40px;
+    margin-bottom: 0px;
+  }
+
+  .feature_img_eat {
+    width: 30vw;
+    margin: 100px auto 20px 60px;
+  }
+
+  .feature_img_buy {
+    gap: 80px;
+    margin-top: 0px;
+  }
+
+  .feature_img_buy01 {
+    width: 18vw;
+  }
+
+  .feature_img_buy02 {
+    width: 18vw;
+    margin-top: 100px;
+  }
+
+  /* 縦書き見出し＆文章～ボタン */
+  .feature_body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    margin-left: 40px;
+  }
+
+  .feature_body_reverse {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    margin-right: 40px;
+  }
+
+
+  /* 縦書きの見出し */
+  .feature_title_left {
+    position: relative;
+    width: clamp(50px, 8vw, 72px);
+    margin-left: 20px;
+  }
+
+  .feature_title_right {
+    position: relative;
+    width: clamp(50px, 8vw, 72px);
+    margin-right: 20px;
+  }
+
+  /* 文章・ボタンのボックス */
+  .feature_text {
+    flex: 1;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    margin-left: 16px;
+  }
+
+  .feature_en {
+    color: #7a7a7a;
+    font-family: "Playfair Display", serif;
+    letter-spacing: 0.3em;
+    margin: 40px 0 30px;
+  }
+
+  .feature_desc {
+    font-size: 18px;
+    line-height: 2.0;
+    margin-bottom: 20px;
+  }
+
+  /* 背景のお花 */
+  .feature_bg_flower {
+    width: 600px;
+    height: 800px;
+    top: -150px;
+    pointer-events: none;
+  }
+
+  .feature_bg_flower_left {
+    left: -150px;
+  }
+
+  .feature_bg_flower_right {
+    right: -450px;
+  }
+
+
+  /* ボタン */
+  .button_more {
+    gap: 6px;
+    font-weight: 600;
+    font-size: 18px;
+  }
+
+  .button_more::before {
+    width: 60px;
+    height: 60px;
+  }
+
+  .button_more span::after {
+    width: 110px;
+    height: 7px;
+  }
+
+}
+
+/* ----------------
+    よりみちマップ
+ ------------------*/
+
+.access_inner {
+  text-align: center;
+  margin-top: 200px;
+}
+
+.access_section_title {
+  position: relative;
+}
+
+.access_section_title img {
+  width: 250px;
+  display: inline-block;
+}
+
+.access_section_title::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 28px;
+  background-image: url("../img/title_decoration.webp");
+  background-size: contain;
+  background-repeat: no-repeat;
+  left: 50%;
+  top: -80px;
+  transform: translateX(-50%);
+}
+
+.access_map {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.access_label {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  margin: 30px 0 10px;
+}
+
+.access_link {
+  display: inline-block;
+  border: 1px solid;
+  padding: 10px 20px;
+  background-color: rgba(210, 183, 78, 0.3);
+  transition: all 0.3s;
+  margin-top: 40px;
+}
+
+.access_link:hover {
+  background-color: #D2B74E;
+  color: #fff;
+}
+
+/* PC */
+@media (min-width: 801px) {
+
+  .access_inner {
+    margin-top: 250px;
+  }
+
+  .access_section_title {
+    margin-bottom: 50px;
+  }
+
+  .access_section_title img {
+    width: 350px;
+  }
+
+  .access_section_title::before {
+    width: 150px;
+    height: 42px;
+    top: -120px;
+  }
+
+  .access {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .access_map {
+    max-width: 500px;
+    margin: 0 auto;
+    flex: 1;
+  }
+
+  .access_text {
+    flex: 1;
+  }
+
+  .access_label {
+    font-size: 24px;
+    margin: 50px 0 20px;
+  }
+
+  .access_link {
+    font-size: 18px;
+    border: 1.5px solid;
+    padding: 10px 24px;
+    margin-top: 40px;
+  }
+
+
+  .ending_inner {
+    padding: 200px 40px 300px 40px;
+  }
+
+
+}
